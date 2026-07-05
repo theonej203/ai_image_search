@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Sunset Skyline",
+    "description": "A glowing city skyline above the water at sunset.",
+    "tags": ["skyline", "sunset", "city", "water"],
+    "image_url": "/images/sample_1.svg"
+  },
+  {
+    "title": "Mountain Meadow",
+    "description": "A peaceful meadow with tall grass and distant mountains.",
+    "tags": ["mountain", "meadow", "nature", "green"],
+    "image_url": "/images/sample_2.svg"
+  },
+  {
+    "title": "Cozy Coffee Shop",
+    "description": "Warm lights and wooden tables in a small cafe.",
+    "tags": ["cafe", "coffee", "cozy", "interior"],
+    "image_url": "/images/sample_3.svg"
+  },
+  {
+    "title": "Ocean Horizon",
+    "description": "A wide ocean with a bright horizon and soft clouds.",
+    "tags": ["ocean", "horizon", "beach", "clouds"],
+    "image_url": "/images/sample_4.svg"
+  }
+]

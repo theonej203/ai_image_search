@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Image Search Skeleton</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <h1>Describe the image you want</h1>
+        <p>Send a natural-language description and the app will surface the most relevant sample images.</p>
+
+        <form class="search-form" method="post" action="/search">
+          <input
+            type="text"
+            name="description"
+            placeholder="e.g. a glowing city skyline at sunset"
+            value="{{ description }}"
+            required
+          />
+          <button type="submit">Search</button>
+        </form>
+      </section>
+
+      {% if description %}
+      <section class="results-header">
+        <h2>Results for “{{ description }}”</h2>
+        <p>Matches are ranked by keyword overlap and, when available, AI-derived tags.</p>
+      </section>
+      {% endif %}
+
+      <section class="results-grid">
+        {% for result in results %}
+        <article class="card">
+          <img src="{{ result.image_url }}" alt="{{ result.title }}" />
+          <div class="card-body">
+            <h3>{{ result.title }}</h3>
+            <p>{{ result.description }}</p>
+            <div class="tags">
+              {% for tag in result.tags %}
+              <span>{{ tag }}</span>
+              {% endfor %}
+            </div>
+            <p class="score">Match score: {{ result.score }}</p>
+          </div>
+        </article>
+        {% else %}
+        {% if has_results %}
+        <p class="empty-state">No strong matches were found yet.</p>
+        {% else %}
+        <p class="empty-state">Try a prompt like “golden sky” or “cozy cafe interior”.</p>
+        {% endif %}
+        {% endfor %}
+      </section>
+    </main>
+  </body>
+</html>
